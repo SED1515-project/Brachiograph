@@ -1,6 +1,12 @@
+from time import sleep
+from Controle_servos import positionner
+
+ANGLE_REFERENCE = 90    # position de l'autre servo pendant la calibration
+
+
 def calibrer(nom, servo, autre, fichier, debut=0, pas=10):
     """
-    Responsable: TheKingyveL
+    Responsable: labessi
 
     Effectue une séquence de calibration pour un servo à la fois. L'autre
     servo est maintenu à une position de référence. Pour chaque angle
@@ -12,10 +18,20 @@ def calibrer(nom, servo, autre, fichier, debut=0, pas=10):
               du fichier); debut (int, angle initial); pas (int, intervalle,
               normalement 10 degrés).
     Sorties : aucune (None); les mesures sont ajoutées au fichier.
-    Appels : commande d'angle servo, temporisation, saisie utilisateur,
-             écriture de fichier (à préciser lors de l'implémentation).
+    Appels : positionner(), sleep(), input(), écriture de fichier.
     """
-    pass
+    positionner(autre, ANGLE_REFERENCE)
+
+    for desire in range(debut, 181, pas):
+        positionner(servo, desire)
+        sleep(1)
+        rep = input("{} {} deg -> angle mesure (Entree = sauter, q = arreter) : ".format(nom, desire))
+
+        if rep == "q":
+            return
+        if rep:
+            with open(fichier, "a") as f:      # "a" : ajoute la mesure à la fin du fichier
+                f.write("{} {} {}\n".format(nom, desire, float(rep)))
 
 
 def calibration_configuration(fichier):
