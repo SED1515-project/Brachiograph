@@ -1,5 +1,5 @@
 from Traducteur_servo import traduit
-from Interactive.Lecture_potentiometres import reinitialiser_lectures
+from Interactive.Lecteur_potentiometre import reinitialiser_lectures
 from machine import PWM, Pin
 from time import sleep
 
@@ -27,7 +27,7 @@ def creer_servo(pin):
     servo.freq(50)
     return servo
 
-def positionner (servo, angle):
+def positionner(servo, angle):
      """ Responsable: TheKingyveL
 
     Convertit l'angle demandé en rapport cyclique PWM et commande
@@ -36,7 +36,7 @@ def positionner (servo, angle):
     Entrées : servo (objet PWM), angle (float, degrés).
     Sorties : aucune (None).
     Appels : traduit(), servo.duty_u16()."""
-     servo.duty_u16(traduit(angle))
+    servo.duty_u16(traduit(angle))
 
 
 def deplacer(servos, S_valeur = None, E_valeur = None):
