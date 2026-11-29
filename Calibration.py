@@ -90,7 +90,28 @@ def correction(points, angle):
     Sorties : float, correction en degrés.
     Appels : parcours des points et calcul d'interpolation.
     """
-    pass
+    if not points:
+        return 0.0
+        
+    # Si l'angle est plus petit que le premier point mesuré
+    if angle <= points[0][0]:
+        return points[0][1]
+        
+    # Si l'angle est plus grand que le dernier point mesuré
+    if angle >= points[-1][0]:
+        return points[-1][1]
+        
+    # Interpolation linéaire entre deux points
+    for i in range(len(points) - 1):
+        x1, y1 = points[i]
+        x2, y2 = points[i+1]
+        
+        if x1 <= angle <= x2:
+            # Règle de trois pour trouver la correction
+            pente = (y2 - y1) / (x2 - x1)
+            return y1 + pente * (angle - x1)
+            
+        return 0.0
 
 
 def appliquer_corrections(epaule, coude, table_calibration):
@@ -109,7 +130,7 @@ def appliquer_corrections(epaule, coude, table_calibration):
     # Initialisation
     epaule_corrigee = None
     coude_corrigee = None
-    # Calcul de correctionS
+    # Calcul de correction des angles
     if epaule is not None:
         corr_ep = correction(table_calibration.get('epaule', []), epaule)
         epaule_corrigee = epaule + corr_ep
