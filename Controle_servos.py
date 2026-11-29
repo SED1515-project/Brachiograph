@@ -3,6 +3,13 @@ from Interactive.Lecteur_potentiometre import reinitialiser_lectures
 from machine import PWM, Pin
 from time import sleep
 
+# Empeche le programme de planter si le Pico ne retrouve pas le fichier 
+try:
+    from Lecteur_potentiometre import reinitialiser_lectures
+except ImportError:
+    print("Attention: reinitialiser_lectures non trouvée")
+
+
 # Angles du stylo
 ANGLE_STYLO_HAUT = 0
 ANGLE_STYLO_BAS = 30
@@ -11,7 +18,7 @@ ANGLE_STYLO_BAS = 30
 OFFSET_EPAULE = 0.0
 OFFSET_COUDE = 0.0
 
-PAUSE_DEPLACEMENT_S = 0.2  # temps laissé aux servos après un G1 A MODIFIER
+PAUSE_DEPLACEMENT_S = 0.2   # temps laissé aux servos après un G1 A MODIFIER
 PAUSE_STYLO_S = 0.3         # temps laissé au poignet après M3 / M5 A MODIFIER
 
 
