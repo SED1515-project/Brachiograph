@@ -1,8 +1,9 @@
 from Controle_servos import deplacer, desactiver, abaisser_stylo, relever_stylo
+from Calibration import appliquer_corrections
 
 
 
-def executeur (servos, commande, parametres):
+def executeur (servos, commande, parametres, table_calibration):
     """Responsable: ellaissleepy
 
     Interprète une commande. Pour G1, récupère les angles S (épaule) et
@@ -18,7 +19,8 @@ def executeur (servos, commande, parametres):
              relever_stylo(), desactiver()."""
     
     if commande == "G1":
-        deplacer(servos, parametres.get("S"), parametres.get("E"))
+        epaule, coude = appliquer_corrections(parametres.get("S"), parametres.get("E"), table_calibration)
+        deplacer(servos, epaule, coude)
                           
     elif commande == "M3":
         abaisser_stylo(servos["poignet"])
