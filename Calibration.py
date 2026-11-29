@@ -111,7 +111,7 @@ def correction(points, angle):
             pente = (y2 - y1) / (x2 - x1)
             return y1 + pente * (angle - x1)
             
-        return 0.0
+    return 0.0
 
 
 def appliquer_corrections(epaule, coude, table_calibration):
