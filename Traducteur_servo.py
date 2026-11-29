@@ -1,5 +1,5 @@
 def traduit(angle: float) -> int:
-	 """
+	"""
     Responsable: -
 
     Limite l'angle à [0, 180] degrés, puis le convertit en valeur entière
