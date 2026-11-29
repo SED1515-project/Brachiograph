@@ -71,9 +71,15 @@ def deplacer(servos, S_valeur = None, E_valeur = None):
     Appels : positionner() et sleep()."""
     
     if S_valeur is not None:
-        positionner(servos["epaule"],S_valeur + OFFSET_EPAULE)
+        # On securise l'angle avant de l'envoyer
+        angle_epaule_final = securiser_angle(S_valeur + OFFSET_EPAULE)
+        positionner(servos["epaule"], angle_epaule_final)
+        
     if E_valeur is not None:
-        positionner(servos["coude"],E_valeur + OFFSET_COUDE)
+        # On securise l'angle avant de l'envoyer
+        angle_coude_final = securiser_angle(E_valeur + OFFSET_COUDE)
+        positionner(servos["coude"],angle_coude_final)
+        
     sleep(PAUSE_DEPLACEMENT_S)
 
 
@@ -129,4 +135,5 @@ def retour_position_initial(servos, angle_epaule, angle_coude):
 
     relever_stylo(servos["poignet"])
     deplacer(servos, angle_epaule, angle_coude)
-    reinitialiser_lectures()
+    desactiver(servos)    # On désactive les servos pour ne pas forcer
+    reinitialiser_lectures() 
