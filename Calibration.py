@@ -48,7 +48,33 @@ def calibration_configuration(fichier):
               'coude': [(angle, correction), ...]}.
     Appels : ouverture/lecture de fichier, conversion numérique, tri.
     """
-    pass
+    table = { "epaule": [], "coude": [] }
+    try:
+        with open(fichier, "r") as f:
+            for ligne in f:
+                # On ignore les lignes de commentaires ou vides
+                if ligne.startswith("#") or not ligne.strip():
+                    continue
+                # Pour les lignes du type "epaule 50 50.5"
+                morceaux = ligne.strip().split()
+                if len(morceaux) == 3:
+                    servo = morceaux[0]
+                    demande = float(morceaux[1])
+                    mesure = float(morceaux[2])
+                    erreur = demande - mesure # On calcule l'erreur
+                    
+                     if servo == 'epaule':
+                        table['epaule'].append((demande, erreur))
+                    elif servo == 'coude':
+                        table['coude'].append((demande, erreur))
+                    # On trie les listes par angle demandé croissant
+        table['epaule'].sort(key=lambda x: x[0])
+        table['coude'].sort(key=lambda x: x[0])
+        
+    except OSError:
+        print(f"Fichier {fichier} introuvable.")
+        
+    return table 
 
 
 def correction(points, angle):
@@ -80,4 +106,15 @@ def appliquer_corrections(epaule, coude, table_calibration):
     Sorties : tuple (epaule_corrigee, coude_corrige), valeurs en degrés.
     Appels : correction() pour chaque angle présent.
     """
-    pass
+    # Initialisation
+    epaule_corrigee = None
+    coude_corrigee = None
+    # Calcul de correctionS
+    if epaule is not None:
+        corr_ep = correction(table_calibration.get('epaule', []), epaule)
+        epaule_corrigee = epaule + corr_ep
+    if coude is not None:
+        corr_co = correction(table_calibration.get('coude', []), coude)
+        coude_corrigee = coude + corr_co
+    
+    return epaule_corrigee, coude_corrigee
