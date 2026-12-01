@@ -3,13 +3,6 @@ from Interactive.Lecteur_potentiometre import reinitialiser_lectures
 from machine import PWM, Pin
 from time import sleep
 
-# Empeche le programme de planter si le Pico ne retrouve pas le fichier 
-try:
-    from Lecteur_potentiometre import reinitialiser_lectures
-except ImportError:
-    print("Attention: reinitialiser_lectures non trouvée")
-
-
 # Angles du stylo
 ANGLE_STYLO_HAUT = 0
 ANGLE_STYLO_BAS = 30
@@ -47,7 +40,7 @@ def creer_servo(pin):
     return servo
 
 def positionner(servo, angle):
-     """ Responsable: TheKingyveL
+    """ Responsable: TheKingyveL
 
     Convertit l'angle demandé en rapport cyclique PWM et commande
     directement le servomoteur.
@@ -72,12 +65,12 @@ def deplacer(servos, S_valeur = None, E_valeur = None):
     
     if S_valeur is not None:
         # On securise l'angle avant de l'envoyer
-        angle_epaule_final = securiser_angle(S_valeur + OFFSET_EPAULE)
+        angle_epaule_final = securiser_servo(S_valeur + OFFSET_EPAULE)
         positionner(servos["epaule"], angle_epaule_final)
         
     if E_valeur is not None:
         # On securise l'angle avant de l'envoyer
-        angle_coude_final = securiser_angle(E_valeur + OFFSET_COUDE)
+        angle_coude_final = securiser_servo(E_valeur + OFFSET_COUDE)
         positionner(servos["coude"],angle_coude_final)
         
     sleep(PAUSE_DEPLACEMENT_S)
@@ -135,5 +128,4 @@ def retour_position_initial(servos, angle_epaule, angle_coude):
 
     relever_stylo(servos["poignet"])
     deplacer(servos, angle_epaule, angle_coude)
-    desactiver(servos)    # On désactive les servos pour ne pas forcer
-    reinitialiser_lectures() 
+    reinitialiser_lectures()
