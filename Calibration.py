@@ -63,7 +63,7 @@ def calibration_configuration(fichier):
                     mesure = float(morceaux[2])
                     erreur = demande - mesure # On calcule l'erreur
                     
-                     if servo == 'epaule':
+                    if servo == 'epaule':
                         table['epaule'].append((demande, erreur))
                     elif servo == 'coude':
                         table['coude'].append((demande, erreur))
