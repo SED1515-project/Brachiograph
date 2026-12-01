@@ -11,17 +11,26 @@ PIN_EPAULE = 0
 PIN_COUDE = 1
 PIN_POIGNET = 2
 
-#position initiale
+# Position initiale du stylo (mm, repère de cinematique.py) : centre de la feuille
 x_init = 108
 y_init = 139.5
+
+# Limites de la feuille Lettre (mm) avec une marge, pour ne jamais en sortir
+X_MIN, X_MAX = 5, 211       # x : s'éloigne de l'épaule (vertical sur la feuille)
+Y_MIN, Y_MAX = 5, 274       # y : parallèle à l'épaule (horizontal sur la feuille)
+
+# Etch A Sketch : le potentiomètre X déplace le stylo horizontalement (y),
+# le potentiomètre Y le déplace verticalement (x).
+# Si un sens est inversé sur le banc, remplacer 1 par -1.
+SENS_HORIZONTAL = 1
+SENS_VERTICAL = 1
 
 FICHIER_CALIBRATION = "Interactive/calibration_données_modifié.txt"
 
 FICHIERS_GCODE = {
-    1: "line.gcode",
-    2: "circle.gcode",
-    3: "square.gcode",
-    4: "circle_and_square.gcode"
+    1: "GCode/smiley.gcode",
+    2: "GCode/lignes.gcode",
+    3: "GCode/rectangle.gcode"
 }
 
 # used AI to make this function
@@ -30,7 +39,8 @@ def interactive(servos, table_calibration):
 
     Initialise la position, lit continuellement les potentiomètres et le
     bouton, convertit les coordonnées en angles, applique les corrections
-    de calibration puis commande les servos et le stylo.
+    de calibration puis commande les servos et le stylo, comme un
+    Etch A Sketch. La position reste dans les limites de la feuille.
     Ctrl+C relève le stylo et ramène au menu.
 
     Entrées : servos (dict des servos); table_calibration (dict).
@@ -51,6 +61,11 @@ def interactive(servos, table_calibration):
     dernier_x = x_init
     dernier_y = y_init
 
+    # Origine des déplacements : décalée quand le stylo atteint un bord,
+    # pour qu'il reparte dès qu'on tourne le bouton dans l'autre sens
+    origine_x = x_init
+    origine_y = y_init
+
     print("Mode interactif (Ctrl+C pour revenir au menu)")
     try:
         while True:
@@ -58,9 +73,23 @@ def interactive(servos, table_calibration):
             # Read potentiometers and button
             dx, dy, state = lecture()
 
-            # Calculate actual pen position
-            x = x_init + dx
-            y = y_init + dy
+            # Calculate actual pen position (pot Y -> vertical, pot X -> horizontal)
+            x = origine_x + SENS_VERTICAL * dy
+            y = origine_y + SENS_HORIZONTAL * dx
+
+            # Keep the pen on the paper
+            if x < X_MIN:
+                origine_x += X_MIN - x
+                x = X_MIN
+            elif x > X_MAX:
+                origine_x -= x - X_MAX
+                x = X_MAX
+            if y < Y_MIN:
+                origine_y += Y_MIN - y
+                y = Y_MIN
+            elif y > Y_MAX:
+                origine_y -= y - Y_MAX
+                y = Y_MAX
 
             # Calculate servo angles when position changes
             if x != dernier_x or y != dernier_y:
