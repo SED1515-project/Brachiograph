@@ -2,10 +2,25 @@
 # Responsable : Lilia Sadji
 # Test unitaire de lire_fichier()
 
-from Analyseur_gcode import lire_fichier
 import os
+import sys
 
-with open("test_gcode.txt", "w") as fichier:
+# Ajouter la racine du projet au chemin Python
+dossier = os.path.dirname(os.path.abspath(__file__))
+
+while not os.path.isdir(os.path.join(dossier, "GCode")):
+    parent = os.path.dirname(dossier)
+    if parent == dossier:
+        raise ImportError("Dossier GCode introuvable")
+    dossier = parent
+
+sys.path.insert(0, dossier)
+
+from GCode.Analyseur_gcode import lire_fichier
+
+nom_fichier = os.path.join(dossier, "test_gcode_temp.txt")
+
+with open(nom_fichier, "w") as fichier:
     fichier.write(
         "M5\n"
         "\n"
@@ -25,14 +40,16 @@ attendu = [
     ("M18", {})
 ]
 
-resultat = lire_fichier("test_gcode.txt")
+try:
+    resultat = lire_fichier(nom_fichier)
 
-assert resultat == attendu
+    assert resultat == attendu
 
-for commande, parametres in resultat:
-    for valeur in parametres.values():
-        assert isinstance(valeur, float)
+    for commande, parametres in resultat:
+        for valeur in parametres.values():
+            assert isinstance(valeur, float)
 
-os.remove("test_gcode.txt")
+    print("Test analyseur : REUSSI")
 
-print("Test analyseur : REUSSI")
+finally:
+    os.remove(nom_fichier)
