@@ -133,5 +133,4 @@ def retour_position_initial(servos, angle_epaule, angle_coude):
 
     relever_stylo(servos["poignet"])
     deplacer(servos, angle_epaule, angle_coude)
-    desactiver(servos)    # On désactive les servos pour ne pas forcer
     reinitialiser_lectures()
