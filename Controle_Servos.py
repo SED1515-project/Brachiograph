@@ -1,5 +1,5 @@
-from Traducteur_servo import traduit
-from Interactive.Lecteur_potentiometre import reinitialiser_lectures
+from Traducteur_Servo import traduit
+from Interactive.Lecteur_Potentiometre import reinitialiser_lectures
 from machine import PWM, Pin
 from time import sleep
 
@@ -16,9 +16,7 @@ PAUSE_STYLO_S = 0.3         # temps laissé au poignet après M3 / M5 A MODIFIER
 
 
 def securiser_servo(angle):
-    """ Responsable: TheKingyveL
-    S'assure que l'angle ne dépasse pas les limites physiques du servo (0 à 180).
-    """
+    """Limite l'angle aux bornes physiques du servomoteur."""
     if angle < 0:
         return 0.0
     if angle > 180:
@@ -48,7 +46,7 @@ def positionner(servo, angle):
     Entrées : servo (objet PWM), angle (float, degrés).
     Sorties : aucune (None).
     Appels : traduit(), servo.duty_u16()."""
-    
+
     servo.duty_u16(traduit(angle))
 
 
@@ -128,4 +126,5 @@ def retour_position_initial(servos, angle_epaule, angle_coude):
 
     relever_stylo(servos["poignet"])
     deplacer(servos, angle_epaule, angle_coude)
+    desactiver(servos)    # On désactive les servos pour ne pas forcer
     reinitialiser_lectures()

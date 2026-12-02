@@ -16,7 +16,7 @@ while not os.path.isdir(os.path.join(dossier, "GCode")):
 
 sys.path.insert(0, dossier)
 
-from GCode.Analyseur_gcode import lire_fichier
+from GCode.Analyseur_GCode import lire_fichier
 
 nom_fichier = os.path.join(dossier, "test_gcode_temp.txt")
 

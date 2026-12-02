@@ -1,8 +1,8 @@
-from GCode.Analyseur_gcode import lire_fichier
-from GCode.Interpreteur_gcode import executeur
-from Interactive.Lecteur_potentiometre import lecture
-from Interactive.cinematique import cinematique_inverse
-from Controle_servos import creer_servo, desactiver, retour_position_initial, deplacer, abaisser_stylo, relever_stylo
+from GCode.Analyseur_GCode import lire_fichier
+from GCode.Interpreteur_GCode import executeur
+from Interactive.Lecteur_Potentiometre import lecture
+from Interactive.Cinematique import cinematique_inverse
+from Controle_Servos import creer_servo, desactiver, retour_position_initial, deplacer, abaisser_stylo, relever_stylo
 from Calibration import calibrer, calibration_configuration, appliquer_corrections
 
 
