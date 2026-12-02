@@ -16,7 +16,13 @@ PAUSE_STYLO_S = 0.3         # temps laissé au poignet après M3 / M5 A MODIFIER
 
 
 def securiser_servo(angle):
-    """Limite l'angle aux bornes physiques du servomoteur."""
+    """ Responsable: TheKingyveL
+    S'assure que l'angle ne dépasse pas les limites physiques du servo (0 à 180).
+
+    Entrées : angle
+    Sorties : angle
+    Appels : 
+    """
     if angle < 0:
         return 0.0
     if angle > 180:
