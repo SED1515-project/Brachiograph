@@ -1,4 +1,4 @@
-from Controle_servos import deplacer, desactiver, abaisser_stylo, relever_stylo
+from Controle_Servos import deplacer, desactiver, abaisser_stylo, relever_stylo
 from Calibration import appliquer_corrections
 
 

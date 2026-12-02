@@ -8,15 +8,15 @@ import math
 # Ajouter le dossier de cinematique.py au chemin Python
 dossier = os.path.dirname(os.path.abspath(__file__))
 
-while not os.path.isfile(os.path.join(dossier, "Cinematique", "cinematique.py")):
-    parent = os.path.dirname(dossier)
-    if parent == dossier:
-        raise ImportError("Fichier cinematique.py introuvable")
-    dossier = parent
+# Trouver le dossier racine de Brachiograph
+dossier = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "../..")
+)
 
-sys.path.insert(0, os.path.join(dossier, "Cinematique"))
+# Ajouter la racine au chemin Python
+sys.path.insert(0, dossier)
 
-from cinematique import cinematique_inverse, A_x, A_y, L1, L2, OFFSET_A, OFFSET_B
+from Interactive.Cinematique import cinematique_inverse, A_x, A_y, L1, L2, OFFSET_A, OFFSET_B
 
 
 def position_stylo(servoA, servoB):

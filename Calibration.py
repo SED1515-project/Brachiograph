@@ -1,5 +1,5 @@
 from time import sleep
-from Controle_servos import positionner
+from Controle_Servos import positionner
 
 ANGLE_REFERENCE = 90    # position de l'autre servo pendant la calibration
 
@@ -62,7 +62,7 @@ def calibration_configuration(fichier):
                     demande = float(morceaux[1])
                     mesure = float(morceaux[2])
                     erreur = demande - mesure # On calcule l'erreur
-                    
+
                     if servo == 'epaule':
                         table['epaule'].append((demande, erreur))
                     elif servo == 'coude':
@@ -70,11 +70,11 @@ def calibration_configuration(fichier):
                     # On trie les listes par angle demandé croissant
         table['epaule'].sort(key=lambda x: x[0])
         table['coude'].sort(key=lambda x: x[0])
-        
+
     except OSError:
         print(f"Fichier {fichier} introuvable.")
-        
-    return table 
+
+    return table
 
 
 def correction(points, angle):
@@ -92,25 +92,25 @@ def correction(points, angle):
     """
     if not points:
         return 0.0
-        
+
     # Si l'angle est plus petit que le premier point mesuré
     if angle <= points[0][0]:
         return points[0][1]
-        
+
     # Si l'angle est plus grand que le dernier point mesuré
     if angle >= points[-1][0]:
         return points[-1][1]
-        
+
     # Interpolation linéaire entre deux points
     for i in range(len(points) - 1):
         x1, y1 = points[i]
         x2, y2 = points[i+1]
-        
+
         if x1 <= angle <= x2:
             # Règle de trois pour trouver la correction
             pente = (y2 - y1) / (x2 - x1)
             return y1 + pente * (angle - x1)
-            
+
     return 0.0
 
 
@@ -137,5 +137,5 @@ def appliquer_corrections(epaule, coude, table_calibration):
     if coude is not None:
         corr_co = correction(table_calibration.get('coude', []), coude)
         coude_corrigee = coude + corr_co
-    
+
     return epaule_corrigee, coude_corrigee

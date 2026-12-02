@@ -19,14 +19,14 @@ sys.path.insert(0, dossier)
 
 # Simulation du controle des servos
 controle = Mock()
-sys.modules["Controle_servos"] = controle
+sys.modules["Controle_Servos"] = controle
 
 # Simulation de la calibration
 calibration = Mock()
 calibration.appliquer_corrections.return_value = (92, 47)
 sys.modules["Calibration"] = calibration
 
-from GCode.Interpreteur_gcode import executeur
+from GCode.Interpreteur_GCode import executeur
 
 servos = {
     "epaule": Mock(),
