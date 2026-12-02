@@ -114,15 +114,14 @@ def interactive(servos, table_calibration):
                 dernier_x = x
                 dernier_y = y
 
-            # Control the pen
+             # Confirm button state after a short debounce delay
             if state != dernier_state:
-
-                if state:
-                    abaisser_stylo(servos["poignet"])
-                else:
-                    relever_stylo(servos["poignet"])
-
-                dernier_state = state
+                sleep(0.03)
+                _, _, state_confirme = lecture()
+                if state_confirme != dernier_state:
+                    dernier_state, stylo_abaisse = gerer_bouton_stylo(
+                        servos, state_confirme, dernier_state, stylo_abaisse
+                    )
 
     except KeyboardInterrupt:
         relever_stylo(servos["poignet"])
