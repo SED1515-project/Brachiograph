@@ -17,7 +17,7 @@ import os
 import sys
 DOSSIER = os.path.dirname(os.path.abspath(__file__))                 # GCode/
 sys.path.insert(0, os.path.join(DOSSIER, "..", "Interactive"))
-from cinematique import cinematique_inverse
+from Interactive.Cinematique import cinematique_inverse
 
 LARGEUR = 216        # feuille Lettre, côté perpendiculaire à l'épaule (mm)
 LONGUEUR = 279       # côté parallèle à l'épaule (mm)
