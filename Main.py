@@ -4,7 +4,7 @@ from Interactive.Lecteur_Potentiometre import lecture
 from Interactive.Cinematique import cinematique_inverse
 from Controle_Servos import creer_servo, desactiver, retour_position_initial, deplacer, abaisser_stylo, relever_stylo
 from Calibration import calibrer, calibration_configuration, appliquer_corrections
-
+from time import sleep
 
 # Configuration des broches
 PIN_EPAULE = 0
