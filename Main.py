@@ -33,6 +33,17 @@ FICHIERS_GCODE = {
     3: "GCode/rectangle.gcode"
 }
 
+def gerer_bouton_stylo(servos, etat, dernier_etat, stylo_abaisse):
+    """Bascule l'état du stylo une seule fois par pression."""
+    if etat and not dernier_etat:
+        stylo_abaisse = not stylo_abaisse
+        if stylo_abaisse:
+            abaisser_stylo(servos["poignet"])
+        else:
+            relever_stylo(servos["poignet"])
+
+    return etat, stylo_abaisse
+    
 # used AI to make this function
 def interactive(servos, table_calibration):
     """Responsable: labessi
