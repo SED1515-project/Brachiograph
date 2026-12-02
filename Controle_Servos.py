@@ -21,7 +21,7 @@ def securiser_servo(angle):
 
     Entrées : angle
     Sorties : angle
-    Appels : 
+    Appels : Aucun
     """
     if angle < 0:
         return 0.0
